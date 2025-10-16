@@ -1,0 +1,251 @@
+﻿<Window x:Class="Prak_7_Godovih.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Prak_7_Godovih"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="835" Width="1057">
+
+    <Window.Resources>
+        <local:Doctor x:Key="Doctor"/>
+        <local:Patient x:Key="Pacient"/>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Grid.Row="0" Grid.Column="0">
+            <Border BorderBrush="Black" BorderThickness="1" Margin="2" DockPanel.Dock="Top">
+                <StackPanel DataContext="{StaticResource Doctor}">
+                    <Label Content="Регистрация пользователя" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" Background="LightGray" Padding="5"/>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Имя" DockPanel.Dock="Left"/>
+                        <TextBox Width="150" DockPanel.Dock="Right" Margin="0,0,25,0"
+                            Text="{Binding Name, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Фамилия" DockPanel.Dock="Left"/>
+                        <TextBox Width="150" DockPanel.Dock="Right" Margin="0,0,25,0"
+                            Text="{Binding LastName, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Отчество" DockPanel.Dock="Left"/>
+                        <TextBox Width="150" DockPanel.Dock="Right" Margin="0,0,25,0"
+                            Text="{Binding MiddleName, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Специализация" DockPanel.Dock="Left"/>
+                        <TextBox Width="150" DockPanel.Dock="Right" Margin="0,0,25,0"
+                            Text="{Binding Specification, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Пароль" DockPanel.Dock="Left"/>
+                        <PasswordBox Width="100" DockPanel.Dock="Right" Margin="0,0,25,0"
+                                     PasswordChanged="RegistrationPassword_PasswordChanged"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Подтверждение пароля" DockPanel.Dock="Left"/>
+                        <PasswordBox Width="100" DockPanel.Dock="Right" Margin="0,0,25,0"
+                                     PasswordChanged="ConfirmPassword_PasswordChanged"/>
+                    </DockPanel>
+                    <Button Click="RegButton_Click" Content="Регистрация" Margin="5" Height="25"/>
+                </StackPanel>
+            </Border>
+
+            <Border BorderBrush="Black" BorderThickness="1" Margin="2" DockPanel.Dock="Top">
+                <StackPanel>
+                    <Label Content="Вход в систему" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" Background="LightGray" Padding="5"/>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Идентификатор" DockPanel.Dock="Left"/>
+                        <TextBox Width="150" DockPanel.Dock="Right" Margin="0,0,25,0"
+                            Text="{Binding LoginDoctorId, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Пароль" DockPanel.Dock="Left"/>
+                        <PasswordBox Width="150" DockPanel.Dock="Right" Margin="0,0,25,0"
+                                     PasswordChanged="LoginPassword_PasswordChanged"/>
+                    </DockPanel>
+                    <Button Click="EntranceButton_Click" Content="Войти" Margin="5" Height="25"/>
+                </StackPanel>
+            </Border>
+
+            <Border BorderBrush="Black" BorderThickness="1" Margin="2" DockPanel.Dock="Top">
+                <StackPanel DataContext="{StaticResource Doctor}">
+                    <Label Content="Информация о текущем пользователе" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" Background="LightGray" Padding="5"/>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Идентификатор" DockPanel.Dock="Left"/>
+                        <TextBlock Width="150" DockPanel.Dock="Right" Margin="0,0,25,0"
+                              Text="{Binding Id}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Имя" DockPanel.Dock="Left"/>
+                        <TextBlock Width="150" DockPanel.Dock="Right" Margin="0,0,25,0"
+                              Text="{Binding Name}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Фамилия" DockPanel.Dock="Left"/>
+                        <TextBlock Width="150" DockPanel.Dock="Right" Margin="0,0,25,0"
+                              Text="{Binding LastName}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Отчество" DockPanel.Dock="Left"/>
+                        <TextBlock Width="150" DockPanel.Dock="Right" Margin="0,0,25,0"
+                              Text="{Binding MiddleName}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Специализация" DockPanel.Dock="Left"/>
+                        <TextBlock Width="150" DockPanel.Dock="Right" Margin="0,0,25,0"
+                              Text="{Binding Specification}"/>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+        </DockPanel>
+
+        <DockPanel Grid.Row="0" Grid.Column="1">
+            <Border BorderBrush="Black" BorderThickness="1" Margin="2" DockPanel.Dock="Top">
+                <StackPanel>
+                    <Label Content="Поиск пациента по идентификатору" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" Background="LightGray" Padding="5"/>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Поиск пациента:" Width="112" DockPanel.Dock="Left"/>
+                        <TextBox Width="230" DockPanel.Dock="Left"
+                            Text="{Binding SearchPatientId, Mode=TwoWay}"/>
+                        <Button Click="SearchButton_Click" Content="Поиск" Width="45" Margin="0,0,25,0" DockPanel.Dock="Left"/>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <Border BorderBrush="Black" BorderThickness="1" Margin="2" DockPanel.Dock="Top">
+                <StackPanel DataContext="{StaticResource Pacient}">
+                    <Label Content="Прием пациента" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" Background="LightGray" Padding="5"/>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Имя" Width="115" DockPanel.Dock="Left"/>
+                        <TextBlock Width="250" DockPanel.Dock="Left"
+                              Text="{Binding Name}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Фамилия" Width="115" DockPanel.Dock="Left"/>
+                        <TextBlock Width="250" DockPanel.Dock="Left"
+                              Text="{Binding LastName}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Отчество" Width="115" DockPanel.Dock="Left"/>
+                        <TextBlock Width="250" DockPanel.Dock="Left"
+                              Text="{Binding MiddleName}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Дата рождения" Width="115" DockPanel.Dock="Left"/>
+                        <TextBlock Width="250" DockPanel.Dock="Left"
+                              Text="{Binding Birthday}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Последний прием" Width="115" DockPanel.Dock="Left"/>
+                        <TextBox Width="250" DockPanel.Dock="Left"
+                            Text="{Binding LastAppointment, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Лечащий врач" Width="115" DockPanel.Dock="Left"/>
+                        <TextBlock Width="250" DockPanel.Dock="Left"
+                              Text="{Binding LastDoctor}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Диагноз" Width="115" DockPanel.Dock="Left"/>
+                        <TextBox Width="250" Height="60" TextWrapping="Wrap" DockPanel.Dock="Left"
+                            Text="{Binding Diagnosis, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Рекомендации" Width="115" DockPanel.Dock="Left"/>
+                        <TextBox Width="250" Height="80" TextWrapping="Wrap" DockPanel.Dock="Left"
+                            Text="{Binding Recomendations, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <Button Click="PatientButton_Click" Content="Сохранить прием" Margin="5" Height="25"/>
+                </StackPanel>
+            </Border>
+        </DockPanel>
+
+        <DockPanel Grid.Row="0" Grid.Column="2">
+            <Border BorderBrush="Black" BorderThickness="1" Margin="2" DockPanel.Dock="Top">
+                <StackPanel DataContext="{StaticResource Pacient}">
+                    <Label Content="Добавить пациента" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" Background="LightGray" Padding="5"/>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Имя" Width="100" DockPanel.Dock="Left"/>
+                        <TextBox Width="150" DockPanel.Dock="Left"
+                            Text="{Binding Name, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Фамилия" Width="100" DockPanel.Dock="Left"/>
+                        <TextBox Width="150" DockPanel.Dock="Left"
+                            Text="{Binding LastName, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Отчество" Width="100" DockPanel.Dock="Left"/>
+                        <TextBox Width="150" DockPanel.Dock="Left"
+                            Text="{Binding MiddleName, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Дата рождения" Width="100" DockPanel.Dock="Left"/>
+                        <TextBox Width="150" DockPanel.Dock="Left"
+                            Text="{Binding Birthday, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <Button Click="AddPatButton_Click" Height="25" Margin="5" Content="Добавить пациента"/>
+                </StackPanel>
+            </Border>
+
+            <Border BorderBrush="Black" BorderThickness="1" Margin="2" DockPanel.Dock="Top">
+                <StackPanel DataContext="{StaticResource Pacient}">
+                    <Label Content="Изменение пациента" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" Background="LightGray" Padding="5"/>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Имя" Width="100" DockPanel.Dock="Left"/>
+                        <TextBox Width="150" DockPanel.Dock="Left"
+                            Text="{Binding Name, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Фамилия" Width="100" DockPanel.Dock="Left"/>
+                        <TextBox Width="150" DockPanel.Dock="Left"
+                            Text="{Binding LastName, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Отчество" Width="100" DockPanel.Dock="Left"/>
+                        <TextBox Width="150" DockPanel.Dock="Left"
+                            Text="{Binding MiddleName, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <DockPanel LastChildFill="False" Margin="5">
+                        <Label Content="Дата рождения" Width="100" DockPanel.Dock="Left"/>
+                        <TextBox Width="150" DockPanel.Dock="Left"
+                            Text="{Binding Birthday, Mode=TwoWay}"/>
+                    </DockPanel>
+                    <Button Click="ApplyEditPatButton_Click" Height="25" Margin="5" Content="Сохранить изменения"/>
+                </StackPanel>
+            </Border>
+        </DockPanel>
+
+        <DockPanel Grid.Row="1" Grid.ColumnSpan="3">
+            <Border BorderBrush="Black" BorderThickness="1" Margin="2" DockPanel.Dock="Top">
+                <StatusBar Background="LightGray">
+                    <StatusBarItem>
+                        <TextBlock Text="Докторов:"/>
+                    </StatusBarItem>
+                    <StatusBarItem>
+                        <TextBlock Text="{Binding DoctorsCount}" Margin="5,0,0,0"/>
+                    </StatusBarItem>
+                    <Separator/>
+                    <StatusBarItem>
+                        <TextBlock Text="Пациентов:"/>
+                    </StatusBarItem>
+                    <StatusBarItem>
+                        <TextBlock Text="{Binding PatientsCount}" Margin="5,0,0,0"/>
+                    </StatusBarItem>
+                </StatusBar>
+            </Border>
+        </DockPanel>
+    </Grid>
+</Window>
